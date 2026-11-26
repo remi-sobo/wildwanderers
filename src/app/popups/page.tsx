@@ -9,34 +9,36 @@ import SaturdayForm from "@/components/fitness/SaturdayForm";
 import { FormCard } from "@/components/forms/fields";
 
 export const metadata: Metadata = {
-  title: "Saturday Popups · Wild Wanderers Fitness",
+  title: "Sunday Pop-Ups · Wild Wanderers Fitness",
   description:
-    "Group workouts with Gabe on four Saturdays this fall. All levels welcome. $25 a session. Join the pop-up list and the spot comes by email before each Saturday.",
+    "Group workouts with Gabe on Sundays, about monthly. All levels welcome. $25 a session. Join the pop-up list and the spot comes by email before each one.",
 };
 
 /**
- * Saturday Popups. One job: join the list. The dates show for display only,
+ * Sunday Pop-Ups. One job: join the list. The dates show for display only,
  * the mechanic is said plainly, and the location never appears on the site;
- * it travels only in the email before each Saturday. /saturday 301s here.
+ * it travels only in the email before each pop-up. /saturday and
+ * /fitness/saturday 301 here.
  */
-export default function SaturdayPage() {
+export default function PopupsPage() {
   return (
     <>
       <PageHero eyebrow={S.hero.eyebrow} headline={S.hero.headline} sub={S.hero.sub} />
       <FitnessTabs />
 
-      <Section tone="sand" id="saturday">
+      <Section tone="sand" id="popups">
         <Container>
           <div className="grid items-start gap-[clamp(40px,6vw,80px)] lg:grid-cols-2">
             <Reveal stagger>
               <h2 className="font-display text-[clamp(26px,2.8vw,32px)] font-medium text-forest-deep">{S.datesTitle}</h2>
-              <div className="mt-4 grid grid-cols-4 border-y border-bark/20">
+              <div className="mt-4 grid grid-cols-2 border-y border-bark/20">
                 {popupDates.map((d) => (
                   <div key={d.month + d.day} className="pb-4 pt-[18px]">
                     <div className="font-sans text-[12px] font-semibold uppercase tracking-[0.2em] text-[#7A7264]">{d.month}</div>
                     <div className="font-display text-[clamp(40px,4.4vw,56px)] font-normal leading-none tracking-[-0.02em] text-forest-deep">
                       {d.day}
                     </div>
+                    {d.note ? <div className="mt-2 font-sans text-[13px] text-bark">{d.note}</div> : null}
                   </div>
                 ))}
               </div>

@@ -22,7 +22,7 @@ const h2 = "font-display font-[350] leading-[1.04] tracking-[-0.018em]";
 
 /**
  * Fitness Overview: the hero, In Motion, the three ways to train (no prices),
- * who it's for, the Saturday popups, and Gabe in brief.
+ * who it's for, the Sunday pop-ups, and Gabe in brief.
  */
 export default function FitnessPage() {
   return (
@@ -89,7 +89,7 @@ export default function FitnessPage() {
         </Container>
       </Section>
 
-      {/* Saturday popups */}
+      {/* Sunday pop-ups */}
       <section className="bg-forest-deep py-[clamp(64px,9vw,110px)] text-bone">
         <Container>
           <div className="grid items-end gap-[clamp(32px,5vw,64px)] md:grid-cols-2">
@@ -103,13 +103,14 @@ export default function FitnessPage() {
               <p className="mt-5 max-w-[480px] font-sans text-[16px] leading-[1.6] text-bone/85">{F.saturday.body}</p>
             </Reveal>
             <Reveal stagger delay={0.1}>
-              <div className="grid grid-cols-4 border-y border-cream/25">
+              <div className="grid grid-cols-2 border-y border-cream/25">
                 {popupDates.map((d) => (
                   <div key={d.month + d.day} className="py-4">
                     <div className="font-sans text-[11px] font-semibold uppercase tracking-[0.2em] text-cream/85">
                       {d.month}
                     </div>
                     <div className="font-display text-[clamp(36px,4vw,48px)] leading-none text-bone">{d.day}</div>
+                    {d.note ? <div className="mt-2 font-sans text-[13px] text-cream/85">{d.note}</div> : null}
                   </div>
                 ))}
               </div>

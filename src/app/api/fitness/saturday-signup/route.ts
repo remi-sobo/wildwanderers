@@ -1,6 +1,6 @@
 import { createReadOnlyClient, supabaseConfigured } from "@/lib/supabase/read-only";
 
-// The Saturday pop-up list signup (/fitness/saturday, and the flyer QR). It
+// The pop-up list signup (/popups, and the flyer QR via /saturday). It
 // mirrors /api/trailhead/subscribe: the rate limit and the honeypot live
 // here, then it writes one row through the anon insert-only policy on
 // library_subscribers, tagged source 'saturday'. One list, two doors. The

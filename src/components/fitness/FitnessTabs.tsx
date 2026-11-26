@@ -8,7 +8,7 @@ import { clsx } from "@/lib/clsx";
 
 /**
  * The Fitness sub-nav: the section's own small menu, so the global nav stays
- * quiet. Four tabs (Overview, Training Options, About Gabe, Saturday Popups),
+ * quiet. Four tabs (Overview, Training Options, About Gabe, Sunday Pop-Ups),
  * rendered directly under each fitness hero. Active tab reads forest with an amber underline; the rest
  * stay muted until hover. A client island only because the active state needs
  * the pathname.

@@ -11,32 +11,32 @@
  *    habits, never treatment, diagnosis, or a medical or meal plan.
  *  - Proof: no invented testimonials, names, numbers, or before-and-afters.
  *  - Pricing: no fitness prices anywhere on the site (decided Oct 5). The
- *    only number is the $25 Saturday popup.
+ *    only number is the $25 Sunday pop-up.
  */
 import type { Cta, HeadlineLine } from "@/content/home";
 
 // ===========================================================================
 // v2 (October 2026 handoff). Copy is verbatim from the approved prototypes.
 // Four tabs now: Overview, Training Options (replaces Offers), About Gabe, and
-// Saturday Popups. Decided Oct 5: no fitness prices anywhere on the site; the
-// only number is the $25 Saturday popup. The testimonial section is gone.
-// Gabe confirmed the open items Oct 6: certified, 20 years coaching, and the
-// popups start at 8.
+// Pop-Ups. Decided Oct 5: no fitness prices anywhere on the site; the only
+// number is the $25 pop-up. The testimonial section is gone. Gabe confirmed
+// the open items Oct 6: certified, 20 years coaching, and the pop-ups start
+// at 8. Nov 25: pop-ups moved from Saturday to Sunday and live at /popups.
 // ===========================================================================
 
 export const fitnessTabItems = [
   { label: "Overview", href: "/fitness" },
   { label: "Training Options", href: "/fitness/training-options" },
   { label: "About Gabe", href: "/fitness/about" },
-  { label: "Saturday Popups", href: "/fitness/saturday" },
+  { label: "Sunday Pop-Ups", href: "/popups" },
 ] as const;
 
-// The four popup Saturdays, display only.
-export const popupDates = [
-  { month: "Oct", day: "24" },
-  { month: "Nov", day: "7" },
-  { month: "Nov", day: "21" },
-  { month: "Dec", day: "5" },
+// The two announced pop-up Sundays, display only. After these, add no more
+// hardcoded dates: pop-ups run about monthly and the dates travel by email,
+// so the site never goes stale.
+export const popupDates: { month: string; day: string; note?: string }[] = [
+  { month: "Dec", day: "6" },
+  { month: "Dec", day: "20", note: "Christmas edition" },
 ];
 
 // The closing band every fitness page shares.
@@ -89,13 +89,13 @@ export const fitnessCopy = {
     photoAlt: "Gabe in a low crawl position on turf, hands planted, mid-drill",
   },
   saturday: {
-    eyebrow: "Saturday popups",
+    eyebrow: "Sunday pop-ups",
     headline: [
       [{ text: "A real workout. Outside." }],
       [{ text: "Somewhere good.", em: true }],
     ] as HeadlineLine[],
-    body: "Group workouts on four Saturdays this fall. All levels. $25 a session.",
-    cta: { label: "Join the pop-up list", href: "/fitness/saturday" } as Cta,
+    body: "Group workouts on Sundays, about monthly. All levels. $25 a session.",
+    cta: { label: "Join the pop-up list", href: "/popups" } as Cta,
   },
   gabe: {
     eyebrow: "Your coach",
@@ -177,29 +177,32 @@ export const fitnessAboutCopy = {
   cta: consultCta,
 };
 
-// Saturday Popups. The list page has one job: join the list. The location
-// never appears on the site; the pre-Saturday email is the only place it goes.
+// Sunday Pop-Ups (/popups). The list page has one job: join the list. The
+// location never appears on the site; the email before each pop-up is the
+// only place it goes. The export keeps its old name so the diff stays small.
 export const saturdayCopy = {
   hero: {
-    eyebrow: "Saturday popups",
+    eyebrow: "Sunday pop-ups",
     headline: [
       [{ text: "A real workout. Outside." }],
       [{ text: "Somewhere good.", em: true }],
     ] as HeadlineLine[],
-    sub: "Group workouts with Gabe on four Saturdays this fall. All levels welcome. $25 a session.",
+    sub: "Group workouts with Gabe on Sundays, about monthly. All levels welcome. $25 a session.",
   },
   datesTitle: "Dates",
   details: [
     { label: "Time", value: "8:00–9:30am" },
     { label: "Level", value: "All levels. Every exercise can be scaled." },
     { label: "Price", value: "$25 per session. Bring two friends and yours is free." },
-    { label: "Dates", value: "Oct 24, then every two weeks: Nov 7, Nov 21, Dec 5." },
+    { label: "Dates", value: "Sunday, Dec 6 and Sunday, Dec 20. After that, about monthly. Dates come by email." },
     { label: "Location", value: "Outdoors on the Peninsula. Only ever shared by email." },
+    { label: "Ages", value: "10 and up, with a parent." },
+    { label: "Waiver", value: "Signed at check-in." },
   ],
   howTitle: "How the pop-up list works",
   howSteps: [
     "Join the list with your name and email.",
-    "Before each Saturday, an email arrives with the date, time, and the spot.",
+    "Before each pop-up, an email arrives with the date, time, and the spot.",
     "RSVP from that email so Gabe knows you're coming. The email includes a calendar invite.",
   ],
   locationNote: "The location is only ever shared by email.",
@@ -215,7 +218,7 @@ export const saturdayCopy = {
     phoneLabel: "Phone (optional)",
     submit: "Join the pop-up list",
     sending: "Sending...",
-    note: "We'll email you before each Saturday. That's all.",
+    note: "We'll email you before each pop-up. That's all.",
     errors: {
       name: "Please add your name.",
       email: "Please check your email address.",
@@ -225,7 +228,7 @@ export const saturdayCopy = {
     eyebrow: "On the list",
     // "You're on the list, {first name}."
     headline: (firstName: string) => `You're on the list, ${firstName}.`,
-    body: "Watch your inbox before Oct 24.",
+    body: "Watch your inbox before the next pop-up.",
     reset: "Add someone else",
   },
 };
