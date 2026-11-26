@@ -6,7 +6,7 @@ import Eyebrow from "@/components/ui/Eyebrow";
 import Section from "@/components/ui/Section";
 import Ridgeline from "@/components/ui/Ridgeline";
 import LibraryGrid from "@/components/trailhead/LibraryGrid";
-import SubscribeForm from "@/components/trailhead/SubscribeForm";
+import JoinListForm from "@/components/site/JoinListForm";
 
 // Refresh the library on a short timer without going dynamic: the page stays a
 // cached static render and regenerates in the background so new posts show up
@@ -101,7 +101,7 @@ export default async function TrailheadPage() {
               The week&apos;s challenge and a short read, no noise. Leave your email and it
               comes to you.
             </p>
-            <SubscribeForm />
+            <JoinListForm id="trail-email" tone="dark" />
           </div>
         </Container>
       </Section>

@@ -13,7 +13,7 @@
  *  - Pricing: no fitness prices anywhere on the site (decided Oct 5). The
  *    only number is the $25 Sunday pop-up.
  */
-import type { Cta, HeadlineLine } from "@/content/home";
+import { listCopy, type Cta, type HeadlineLine } from "@/content/home";
 
 // ===========================================================================
 // v2 (October 2026 handoff). Copy is verbatim from the approved prototypes.
@@ -218,7 +218,7 @@ export const saturdayCopy = {
     phoneLabel: "Phone (optional)",
     submit: "Join the pop-up list",
     sending: "Sending...",
-    note: "We'll email you before each pop-up. That's all.",
+    note: listCopy.popupNote,
     errors: {
       name: "Please add your name.",
       email: "Please check your email address.",

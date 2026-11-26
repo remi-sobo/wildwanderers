@@ -3,6 +3,7 @@ import { homeCopy } from "@/content/home";
 import Container from "@/components/ui/Container";
 import Eyebrow from "@/components/ui/Eyebrow";
 import Button from "@/components/ui/Button";
+import JoinListForm from "@/components/site/JoinListForm";
 import RichText from "@/components/ui/RichText";
 import SplitReveal from "@/components/motion/SplitReveal";
 import Reveal from "@/components/motion/Reveal";
@@ -58,13 +59,17 @@ export default function HomeHero() {
               <p className="mt-6 max-w-[480px] text-pretty font-sans text-[clamp(16px,1.25vw,18px)] leading-[1.58] text-[#3A3226]">
                 {hero.body}
               </p>
-              <div className="mt-8 flex flex-wrap items-center gap-x-[26px] gap-y-3.5">
-                <Button variant="primary" href={hero.primary.href} arrow>
-                  {hero.primary.label}
-                </Button>
-                <Button variant="ghost" href={hero.secondary.href} arrow className="text-forest-deep">
-                  {hero.secondary.label}
-                </Button>
+              {/* Primary action: join the list. The promise sits above the field. */}
+              <p className="mt-7 max-w-[420px] font-sans text-[15px] font-semibold leading-[1.5] text-forest-deep">
+                {hero.promise}
+              </p>
+              <JoinListForm id="hero-list-email" className="mt-3.5 max-w-[420px]" />
+              <div className="mt-6 flex flex-wrap items-center gap-x-[26px] gap-y-2">
+                {hero.paths.map((p) => (
+                  <Button key={p.href} variant="ghost" href={p.href} arrow className="text-forest-deep">
+                    {p.label}
+                  </Button>
+                ))}
               </div>
             </Reveal>
           </Container>

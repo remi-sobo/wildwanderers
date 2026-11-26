@@ -27,8 +27,14 @@ export const homeCopy = {
       [{ text: "connection, " }, { text: "outside.", em: true }],
     ] as HeadlineLine[],
     body: "Gabe coaches two things on the Peninsula: an outdoor program for boys 5 to 13, and fitness for the adults in their lives. Same trail, same idea: people grow when they move together outside.",
-    primary: { label: "Explore the boys program", href: "/the-program" } as Cta,
-    secondary: { label: "Explore fitness", href: "/fitness" } as Cta,
+    // Nov 25: the hero's primary action is joining the list. The two program
+    // paths sit directly under it as secondary links.
+    promise:
+      "Coach Gabe on moving, eating, and living well, straight to your inbox, plus first word on pop-ups.",
+    paths: [
+      { label: "Explore the boys program", href: "/the-program" },
+      { label: "Explore fitness", href: "/fitness" },
+    ] as Cta[],
     photo: "/photos/golden-hour-family-hike.jpg",
     photoAlt:
       "Gabe and his son walking a Baylands trail at golden hour, with other dads and kids ahead and the marsh and hills to the left",
@@ -118,6 +124,26 @@ export const siteNav = {
   fitnessCta: { label: "Book a free consult", href: "/free-session" } as Cta,
   openMenu: "Open menu",
   closeMenu: "Close",
+};
+
+// The one mailing list. Every place someone joins (homepage hero, footer,
+// Trailhead, the pop-up page) says the same true thing: you are joining the
+// Wild Wanderers list, and pop-up location emails go only to people who asked
+// for pop-up updates.
+export const listCopy = {
+  submit: "Join the list",
+  sending: "Sending",
+  note: "You're joining the Wild Wanderers email list. Pop-up location emails go only to people who ask for pop-up updates.",
+  popupNote:
+    "You're joining the Wild Wanderers email list with pop-up updates on. Location emails go only to people who asked for them.",
+  success: {
+    eyebrow: "You're on the list",
+    body: "Gabe's next email will land in your inbox.",
+  },
+  footer: {
+    title: "Join the list",
+    body: "Coach Gabe on moving, eating, and living well, plus first word on pop-ups.",
+  },
 };
 
 export const siteFooter = {
