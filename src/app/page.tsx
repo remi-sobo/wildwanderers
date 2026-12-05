@@ -8,6 +8,7 @@ import Button from "@/components/ui/Button";
 import ClosingCta from "@/components/site/ClosingCta";
 import Reveal from "@/components/motion/Reveal";
 import HomeHero from "@/components/home/HomeHero";
+import VideoEmbed from "@/components/ui/VideoEmbed";
 
 const h2 = "font-display text-[clamp(32px,4.4vw,52px)] font-[350] leading-[1.04] tracking-[-0.018em]";
 const body = "font-sans text-[clamp(16px,1.35vw,19px)] leading-[1.62] text-[#4A4234]";
@@ -21,6 +22,29 @@ export default function Home() {
   return (
     <>
       <HomeHero />
+
+      {/* Meet Coach Gabe: the welcome video, click to load. */}
+      <Section tone="sand">
+        <Container>
+          <Reveal stagger className="mx-auto max-w-[880px]">
+            <Eyebrow rule className="mb-7 text-amber-deep">
+              {H.welcomeVideo.eyebrow}
+            </Eyebrow>
+            <h2 className={`${h2} mb-[clamp(28px,4vw,40px)] text-forest-deep [&_em]:text-bark`}>
+              <RichText lines={H.welcomeVideo.headline} />
+            </h2>
+            <figure>
+              <VideoEmbed {...H.welcomeVideo.video} />
+              <figcaption className={`mt-6 ${body}`}>{H.welcomeVideo.body}</figcaption>
+            </figure>
+            <div className="mt-5">
+              <Button variant="ghost" href={H.welcomeVideo.link.href} arrow className="text-forest-deep">
+                {H.welcomeVideo.link.label}
+              </Button>
+            </div>
+          </Reveal>
+        </Container>
+      </Section>
 
       {/* Two programs, equal columns. Each card lifts a little on hover. */}
       <Section tone="bone">
