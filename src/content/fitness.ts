@@ -58,6 +58,19 @@ export const fitnessCopy = {
     photo: "/photos/gabe-training-outdoor.jpg",
     photoAlt: "Gabe driving a knee up against a cable machine, training outdoors in the sun",
   },
+  // Dec 4: The Grizzly, a free follow-along workout on YouTube.
+  grizzly: {
+    eyebrow: "Start with The Grizzly",
+    headline: [[{ text: "A free 30-minute workout. " }, { text: "Outside.", em: true }]] as HeadlineLine[],
+    body: "Thirty minutes, no equipment, out in the open air. 3 rounds, 3 moves each, 45 seconds on and 15 off. The timer and what's up next are on screen, so just press play and follow Gabe.",
+    video: {
+      id: "AzbbhH12JNc",
+      title: "The Grizzly, a 30-minute outdoor workout with Coach Gabe",
+      poster: "/video/posters/the-grizzly.jpg",
+      duration: "29:33",
+    },
+    link: { label: "Train with Gabe in person at a Sunday pop-up", href: "/popups" } as Cta,
+  },
   inMotion: {
     eyebrow: "In Motion",
     headline: [[{ text: "This is what the work " }, { text: "looks like.", em: true }]] as HeadlineLine[],
