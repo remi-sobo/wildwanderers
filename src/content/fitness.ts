@@ -215,7 +215,7 @@ export const saturdayCopy = {
     loopSrc: "/video/popup-dec6-loop.mp4",
     poster: "/video/popup-dec6-poster.jpg",
     alt: "Wild Wanderers Sunday pop-up on December 6: stair runs, push-ups and core work outside",
-    youtubeId: null as string | null,
+    youtubeId: "0TI-Ih06RjM" as string | null,
     watch: "Watch the recap",
   },
   offer: {
