@@ -206,6 +206,18 @@ export const saturdayCopy = {
     "RSVP from that email so Gabe knows you're coming. The email includes a calendar invite.",
   ],
   locationNote: "The location is only ever shared by email.",
+  // Recap of the last pop-up. Video shows adults working out; family stays off camera.
+  // Set youtubeId once the full recap is on the Wild Wanderers channel.
+  recap: {
+    eyebrow: "Last pop-up",
+    headline: "Sunday, Dec 6",
+    sub: "Here's a look at our Dec 6 pop-up. The next one is Sunday, Dec 20.",
+    loopSrc: "/video/popup-dec6-loop.mp4",
+    poster: "/video/popup-dec6-poster.jpg",
+    alt: "Wild Wanderers Sunday pop-up on December 6: stair runs, push-ups and core work outside",
+    youtubeId: null as string | null,
+    watch: "Watch the recap",
+  },
   offer: {
     price: "$25",
     unit: "per session",
