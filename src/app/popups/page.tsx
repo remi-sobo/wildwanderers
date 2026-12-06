@@ -6,6 +6,7 @@ import PageHero from "@/components/site/PageHero";
 import Reveal from "@/components/motion/Reveal";
 import FitnessTabs from "@/components/fitness/FitnessTabs";
 import SaturdayForm from "@/components/fitness/SaturdayForm";
+import PopupRecap from "@/components/fitness/PopupRecap";
 import { FormCard } from "@/components/forms/fields";
 
 export const metadata: Metadata = {
@@ -77,6 +78,14 @@ export default function PopupsPage() {
               </FormCard>
             </Reveal>
           </div>
+        </Container>
+      </Section>
+
+      <Section tone="bone" id="recap">
+        <Container>
+          <Reveal>
+            <PopupRecap recap={S.recap} />
+          </Reveal>
         </Container>
       </Section>
     </>
