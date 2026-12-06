@@ -39,6 +39,19 @@ export const homeCopy = {
     photoAlt:
       "Gabe and his son walking a Baylands trail at golden hour, with other dads and kids ahead and the marsh and hills to the left",
   },
+  // Dec 4: Gabe's welcome video, right under the hero.
+  welcomeVideo: {
+    eyebrow: "Meet Coach Gabe",
+    headline: [[{ text: "Why I train " }, { text: "outside.", em: true }]] as HeadlineLine[],
+    body: "Gabe coaches outside on the Peninsula. Here's why.",
+    video: {
+      id: "pYSM1-jNtqI",
+      title: "Why I train outside, with Coach Gabe",
+      poster: "/video/posters/why-i-train-outside.jpg",
+      duration: "2:37",
+    },
+    link: { label: "Try The Grizzly, a free 30-minute workout", href: "/fitness#the-grizzly" } as Cta,
+  },
   programs: [
     {
       photo: "/photos/dad-piggyback-trail.jpg",

@@ -11,6 +11,7 @@ import Reveal from "@/components/motion/Reveal";
 import FitnessHero from "@/components/fitness/FitnessHero";
 import FitnessTabs from "@/components/fitness/FitnessTabs";
 import InMotionReel from "@/components/fitness/InMotionReel";
+import VideoEmbed from "@/components/ui/VideoEmbed";
 
 export const metadata: Metadata = {
   title: "Fitness · Wild Wanderers",
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
 const h2 = "font-display font-[350] leading-[1.04] tracking-[-0.018em]";
 
 /**
- * Fitness Overview: the hero, In Motion, the three ways to train (no prices),
+ * Fitness Overview: the hero, The Grizzly video, In Motion, the three ways to train (no prices),
  * who it's for, the Sunday pop-ups, and Gabe in brief.
  */
 export default function FitnessPage() {
@@ -29,6 +30,31 @@ export default function FitnessPage() {
     <>
       <FitnessHero />
       <FitnessTabs />
+
+      {/* Start with The Grizzly: a free follow-along workout, click to load. */}
+      <Section tone="sand" id="the-grizzly" className="scroll-mt-[72px]">
+        <Container>
+          <Reveal stagger className="mx-auto max-w-[880px]">
+            <Eyebrow rule className="mb-7 text-amber-deep">
+              {F.grizzly.eyebrow}
+            </Eyebrow>
+            <h2 className={`${h2} mb-[clamp(28px,4vw,40px)] text-[clamp(32px,4.4vw,52px)] text-forest-deep [&_em]:text-bark`}>
+              <RichText lines={F.grizzly.headline} />
+            </h2>
+            <figure>
+              <VideoEmbed {...F.grizzly.video} />
+              <figcaption className="mt-6 max-w-[680px] text-pretty font-sans text-[clamp(16px,1.35vw,19px)] leading-[1.62] text-[#4A4234]">
+                {F.grizzly.body}
+              </figcaption>
+            </figure>
+            <div className="mt-5">
+              <Button variant="ghost" href={F.grizzly.link.href} arrow className="text-forest-deep">
+                {F.grizzly.link.label}
+              </Button>
+            </div>
+          </Reveal>
+        </Container>
+      </Section>
       <InMotionReel />
 
       {/* Training options, names and one line each. Pricing comes later. */}
