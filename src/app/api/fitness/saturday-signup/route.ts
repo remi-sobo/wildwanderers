@@ -1,20 +1,13 @@
 import { createReadOnlyClient, supabaseConfigured } from "@/lib/supabase/read-only";
+import { joinList } from "@/lib/joinList";
 
-// The pop-up list signup (/popups, and the flyer QR via /saturday). It
-// mirrors /api/trailhead/subscribe: the rate limit and the honeypot live
-// here, then it writes one row through the anon insert-only policy on
-// library_subscribers, tagged source 'saturday'. One list, two doors. The
-// anon key can never read the list back, and nothing is selected here.
-// The org is resolved server-side from a published public post, so the
-// client never names an org.
-//
-// Idempotent: the unique (org, lower(email)) index turns a repeat signup into
-// 23505, which is a success to the visitor. An email already on the list from
-// the Trailhead door keeps its original source (anon cannot update rows).
-//
-// Name and phone are stored with the email so the app's pop-up list and roll
-// call show who signed up. anon's insert grant is limited to org_id, email,
-// source, name, and phone (app migration 20261019000002).
+// The pop-up list signup (/popups, and the flyer QR via /saturday). The rate
+// limit and the honeypot live here, then joinList puts the person on the
+// Sunday pop-up list (popup_sunday), even if they are already on a kids or
+// library list. Nothing is read back. The org is resolved server-side from a
+// published public post, so the client never names an org. Until the app's
+// join_list migration is live it falls back to the old insert-only row
+// tagged source 'saturday'. Name and phone are kept for the roll call.
 
 export const runtime = "nodejs";
 
@@ -117,13 +110,18 @@ export async function POST(request: Request) {
       return Response.json({ ok: false, error: "Something went wrong. Try again in a moment." }, { status: 500 });
     }
 
-    // Insert only; no .select(), so nothing is read back.
-    const { error } = await supabase
-      .from("library_subscribers")
-      .insert({ org_id: orgId, email, source: "saturday", name, phone: phone || null });
-
-    if (error && error.code !== "23505") {
-      console.error("[fitness/saturday-signup] insert failed:", error.code);
+    // join_list adds a new person or adds this list for someone already
+    // signed up; nothing is read back. See src/lib/joinList.ts.
+    const failed = await joinList(supabase, {
+      orgId,
+      email,
+      name,
+      phone,
+      lists: ["popup_sunday"],
+      source: "saturday",
+    });
+    if (failed) {
+      console.error("[fitness/saturday-signup] signup failed:", failed);
       return Response.json({ ok: false, error: "Something went wrong. Try again in a moment." }, { status: 500 });
     }
 

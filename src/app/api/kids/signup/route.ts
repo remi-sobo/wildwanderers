@@ -1,15 +1,12 @@
 import { createReadOnlyClient, supabaseConfigured } from "@/lib/supabase/read-only";
+import { joinList } from "@/lib/joinList";
 
 // The kids list signup (/kids). The same door as the pop-up list
-// (/api/fitness/saturday-signup): rate limit and honeypot here, then one
-// insert-only row on library_subscribers. The group travels in `source`:
-// 'kids_3to5', 'kids_k2', or 'kids_both', so Gabe's app can email each group.
-// No new column or grant: anon may insert org_id, email, source, name, phone.
-//
-// Idempotent: the unique (org, lower(email)) index turns a repeat into 23505,
-// a success to the visitor. An email already on another list keeps its
-// original source (anon cannot update rows), so Gabe adds that person to a
-// kids group by hand.
+// (/api/fitness/saturday-signup): rate limit and honeypot here, then
+// joinList, which puts the parent on each kids list they picked (kids_3to5,
+// kids_k2), even if they are already on the Sunday pop-up or library list.
+// Until the app's join_list migration is live it falls back to the old
+// insert-only row with the group in `source` (kids_both for both).
 
 export const runtime = "nodejs";
 
@@ -117,13 +114,18 @@ export async function POST(request: Request) {
       return Response.json({ ok: false, error: "Something went wrong. Try again in a moment." }, { status: 500 });
     }
 
-    // Insert only; no .select(), so nothing is read back.
-    const { error } = await supabase
-      .from("library_subscribers")
-      .insert({ org_id: orgId, email, source, name, phone: phone || null });
-
-    if (error && error.code !== "23505") {
-      console.error("[kids/signup] insert failed:", error.code);
+    // join_list adds a new person or adds this list for someone already
+    // signed up; nothing is read back. See src/lib/joinList.ts.
+    const failed = await joinList(supabase, {
+      orgId,
+      email,
+      name,
+      phone,
+      lists: a && b ? ["kids_3to5", "kids_k2"] : a ? ["kids_3to5"] : ["kids_k2"],
+      source: source,
+    });
+    if (failed) {
+      console.error("[kids/signup] signup failed:", failed);
       return Response.json({ ok: false, error: "Something went wrong. Try again in a moment." }, { status: 500 });
     }
 
