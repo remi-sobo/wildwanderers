@@ -1,8 +1,8 @@
 /**
  * Wild Wanderers Kids (/kids). Decided Dec 10 with Gabe: kids fitness,
- * pop-up style, outdoors in Palo Alto. Two groups: ages 3 to 5 on weekday
- * afternoons (30 minutes, $25 a session) and kindergarten to 2nd grade on
- * weekends. Each group keeps the same day and time every week; only the park
+ * pop-up style, outdoors. Two groups: ages 3 to 5 on Thursdays at 11 AM
+ * (30 minutes, $25 a session) and kindergarten to 2nd grade on Saturdays at
+ * 11 AM (Remi, Dec 10). Each group keeps the same day and time every week; only the park
  * changes, always in Palo Alto or Menlo Park (Remi, Dec 10). Parents join a
  * list and the week's park comes by email.
  *
@@ -34,7 +34,7 @@ export const kidsCopy = {
       key: "kids_3to5" as KidsGroup,
       title: "Ages 3 to 5",
       details: [
-        { label: "When", value: "Weekday afternoons" },
+        { label: "When", value: "Thursdays, 11:00 AM" },
         { label: "Length", value: "30 minutes" },
         { label: "Price", value: "$25 a session" },
       ],
@@ -44,7 +44,7 @@ export const kidsCopy = {
       key: "kids_k2" as KidsGroup,
       title: "Kindergarten to 2nd grade",
       details: [
-        { label: "When", value: "Weekends" },
+        { label: "When", value: "Saturdays, 11:00 AM" },
         { label: "Length", value: "Shared in the email before the first one" },
         { label: "Price", value: "Shared in the email before the first one" },
       ],
