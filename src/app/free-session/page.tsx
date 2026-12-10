@@ -18,7 +18,14 @@ export const metadata: Metadata = {
  * The free consult. Form first (left on desktop, top on mobile), then what
  * happens next, where the single "No pressure" line lives.
  */
-export default function FreeSessionPage() {
+export default async function FreeSessionPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+}) {
+  // /companies links here with ?for=company so the company option is already picked.
+  const sp = await searchParams;
+  const initialInterest = sp.for === "company" ? "company" : undefined;
   return (
     <>
       <PageHero eyebrow={P.hero.eyebrow} headline={P.hero.headline} sub={P.hero.sub} />
@@ -27,7 +34,7 @@ export default function FreeSessionPage() {
         <Container>
           <div className="grid items-start gap-[clamp(40px,6vw,72px)] md:grid-cols-2">
             <Reveal>
-              <FreeSessionForm />
+              <FreeSessionForm initialInterest={initialInterest} />
             </Reveal>
 
             <Reveal stagger delay={0.1}>

@@ -10,7 +10,7 @@ import { createReadOnlyClient, supabaseConfigured } from "@/lib/supabase/read-on
 // Privacy: an inquiry can carry health or family context a visitor volunteers.
 // Nothing from the row is ever logged, only generic outcomes and error codes.
 
-export type LeadInterest = "one_on_one" | "small_group" | "wellness" | "boys_program";
+export type LeadInterest = "one_on_one" | "small_group" | "wellness" | "boys_program" | "other";
 
 export type InquiryRow = {
   name: string;

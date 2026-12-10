@@ -6,7 +6,7 @@ import { Chip, EMAIL_RE, Field, FieldError, FormCard, Honeypot, Optional, Submit
 
 const f = freeSessionCopy.form;
 
-type ServerField = "name" | "contact" | "email" | "phone" | "message";
+type ServerField = "name" | "contact" | "email" | "phone" | "message" | "orgName" | "orgRole";
 type ServerErrors = Partial<Record<ServerField, string>>;
 
 /**
@@ -20,13 +20,21 @@ type ServerErrors = Partial<Record<ServerField, string>>;
  * `message` can carry health context a visitor volunteers, so it is never
  * logged or echoed back anywhere on this site.
  */
-export default function FreeSessionForm() {
+export default function FreeSessionForm({ initialInterest }: { initialInterest?: string }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [message, setMessage] = useState("");
   const [company, setCompany] = useState("");
-  const [interest, setInterest] = useState<string>(f.interests[0].value);
+  const [interest, setInterest] = useState<string>(
+    f.interests.some((i) => i.value === initialInterest) ? initialInterest! : f.interests[0].value,
+  );
+  // Company details. Named org* because `company` is the honeypot.
+  const [orgName, setOrgName] = useState("");
+  const [orgRole, setOrgRole] = useState("");
+  const [orgSize, setOrgSize] = useState("");
+  const [orgCity, setOrgCity] = useState("");
+  const forCompany = interest === "company";
   const [times, setTimes] = useState<string[]>([]);
   const [tried, setTried] = useState(false);
   const [sending, setSending] = useState(false);
@@ -36,7 +44,11 @@ export default function FreeSessionForm() {
   const okEmail = EMAIL_RE.test(email.trim());
   const hasContact = okEmail || phone.replace(/\D/g, "").length >= 7;
   const nameErr = (tried && !name.trim() ? f.errors.name : undefined) ?? server.errors.name;
-  const contactErr = (tried && !hasContact ? f.errors.contact : undefined) ?? server.errors.contact;
+  const contactErr = forCompany
+    ? (tried && !okEmail ? f.errors.companyEmail : undefined) ?? server.errors.contact
+    : (tried && !hasContact ? f.errors.contact : undefined) ?? server.errors.contact;
+  const orgNameErr = (tried && forCompany && !orgName.trim() ? f.errors.companyName : undefined) ?? server.errors.orgName;
+  const orgRoleErr = (tried && forCompany && !orgRole.trim() ? f.errors.companyRole : undefined) ?? server.errors.orgRole;
 
   const toggleTime = (value: string) =>
     setTimes((prev) => (prev.includes(value) ? prev.filter((t) => t !== value) : [...prev, value]));
@@ -47,13 +59,23 @@ export default function FreeSessionForm() {
     setTried(true);
     setServer({ errors: {}, error: null });
     if (!name.trim() || !hasContact) return;
+    if (forCompany && (!orgName.trim() || !orgRole.trim() || !okEmail)) return;
 
     setSending(true);
     try {
       const res = await fetch("/api/fitness/inquire", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ name, email, phone, interest, message, preferredTimes: times, company }),
+        body: JSON.stringify({
+          name,
+          email,
+          phone,
+          interest,
+          message,
+          preferredTimes: times,
+          company,
+          org: forCompany ? { name: orgName, role: orgRole, size: orgSize, city: orgCity } : undefined,
+        }),
       });
       const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string; errors?: ServerErrors };
       if (res.ok && data.ok) setDone(true);
@@ -91,7 +113,7 @@ export default function FreeSessionForm() {
           />
 
           <div>
-            <p className="font-sans text-[13px] leading-[1.5] text-ink/60">{f.contactHint}</p>
+            <p className="font-sans text-[13px] leading-[1.5] text-ink/60">{forCompany ? f.company.contactHint : f.contactHint}</p>
             <div className="mt-3 grid gap-5 sm:grid-cols-2">
               <Field
                 id="fs-email"
@@ -129,6 +151,56 @@ export default function FreeSessionForm() {
             </div>
           </div>
 
+          {forCompany ? (
+            <div className="grid gap-5 rounded-[14px] border border-bark/15 bg-sand/40 p-4 sm:p-5">
+              <div className="grid gap-5 sm:grid-cols-2">
+                <Field
+                  id="fs-org-name"
+                  label={f.company.nameLabel}
+                  autoComplete="organization"
+                  maxLength={120}
+                  value={orgName}
+                  onChange={(e) => setOrgName(e.target.value)}
+                  error={orgNameErr}
+                />
+                <Field
+                  id="fs-org-role"
+                  label={f.company.roleLabel}
+                  autoComplete="organization-title"
+                  maxLength={120}
+                  placeholder={f.company.rolePlaceholder}
+                  value={orgRole}
+                  onChange={(e) => setOrgRole(e.target.value)}
+                  error={orgRoleErr}
+                />
+              </div>
+              <div role="group" aria-labelledby="fs-org-size-label">
+                <div id="fs-org-size-label" className={`${labelText} !mb-2.5`}>
+                  {f.company.sizeLabel} <Optional>{f.optional}</Optional>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {f.company.sizes.map((sz) => (
+                    <Chip key={sz} weight="medium" on={orgSize === sz} onClick={() => setOrgSize(orgSize === sz ? "" : sz)}>
+                      {sz}
+                    </Chip>
+                  ))}
+                </div>
+              </div>
+              <Field
+                id="fs-org-city"
+                label={
+                  <>
+                    {f.company.cityLabel} <Optional>{f.optional}</Optional>
+                  </>
+                }
+                maxLength={80}
+                placeholder={f.company.cityPlaceholder}
+                value={orgCity}
+                onChange={(e) => setOrgCity(e.target.value)}
+              />
+            </div>
+          ) : null}
+
           <TextArea
             id="fs-message"
             label={
@@ -138,7 +210,7 @@ export default function FreeSessionForm() {
             }
             rows={3}
             maxLength={1000}
-            placeholder={f.messagePlaceholder}
+            placeholder={forCompany ? f.company.messagePlaceholder : f.messagePlaceholder}
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             error={server.errors.message}
