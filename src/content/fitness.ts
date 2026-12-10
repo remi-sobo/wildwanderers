@@ -29,6 +29,7 @@ export const fitnessTabItems = [
   { label: "Training Options", href: "/fitness/training-options" },
   { label: "About Gabe", href: "/fitness/about" },
   { label: "Sunday Pop-Ups", href: "/popups" },
+  { label: "For Companies", href: "/companies" },
 ] as const;
 
 // The two announced pop-up Sundays, display only. After these, add no more
@@ -306,5 +307,66 @@ export const freeSessionCopy = {
       headline: "Thanks. Gabe will be in touch.",
       body: "He reads every request himself and will follow up soon.",
     },
+  },
+};
+
+// Wild Wanderers for companies (/companies). Dec 10: Gabe brings a weekly
+// one-hour group workout to a company's team. No prices on the page, same as
+// the rest of fitness (decided Oct 5); rates travel in the one-pager and the
+// conversation. Facts here are only what Gabe has confirmed: certified, 20
+// years coaching, grew up on the Baylands, runs the Sunday pop-ups.
+export const companiesCopy = {
+  hero: {
+    eyebrow: "Wild Wanderers for companies",
+    headline: [
+      [{ text: "An hour outside with your team," }],
+      [{ text: "once a week.", em: true }],
+    ] as HeadlineLine[],
+    sub: "Gabe brings a one-hour group workout to your team every week. Bodyweight on your grounds, or he brings the equipment. All levels welcome.",
+  },
+  detailsTitle: "What it looks like",
+  details: [
+    { label: "Length", value: "One hour, once a week, on a day your team is in the office." },
+    { label: "Where", value: "Outside on your grounds or at a park nearby. A large room works too." },
+    { label: "Format", value: "Bodyweight, or Gabe brings the equipment for strength work." },
+    { label: "Level", value: "All levels. Every exercise can be scaled, so nobody gets left behind." },
+    { label: "Group", value: "Up to about 20 people a session." },
+    { label: "Waiver", value: "Each person signs one before their first session." },
+  ],
+  waysTitle: "Two ways to run it",
+  ways: [
+    {
+      title: "Bodyweight",
+      body: "No equipment needed. Squats, lunges, push-ups, core work, and partner drills. It works on a lawn, a parking lot, or a big room.",
+    },
+    {
+      title: "Traveling gym",
+      body: "Gabe brings the equipment and sets up on site, for teams that want more strength and conditioning work.",
+    },
+  ],
+  why: {
+    eyebrow: "Why Gabe",
+    headline: [[{ text: "A coach your team " }, { text: "will look forward to.", em: true }]] as HeadlineLine[],
+    body: "Gabe is a certified trainer with 20 years of coaching. He grew up on the Baylands and does his best work outside. He already runs Sunday pop-up workouts on the Peninsula for people of every fitness level, and he coaches the same way at work: patient, clear, and steady week to week.",
+  },
+  stepsTitle: "How it starts",
+  steps: [
+    "Start a conversation. Tell Gabe about your team, your space, and your office days.",
+    "Try one session. Gabe runs a first workout so your team can see what it's like.",
+    "Run a four-week pilot. If it's working, keep going by the season.",
+  ],
+  recap: {
+    eyebrow: "See it in action",
+    headline: "A Sunday pop-up, Dec 6",
+    sub: "This is a public pop-up, not a company session, but the coaching is the same.",
+    youtubeId: "0TI-Ih06RjM",
+    title: "Sunday Pop-Up Recap, December 6",
+    poster: "/video/posters/popup-dec6.jpg",
+    duration: "1:19",
+  },
+  cta: {
+    headline: [[{ text: "Bring Gabe " }, { text: "to your team.", em: true }]] as HeadlineLine[],
+    body: "Tell Gabe a little about your company and he'll follow up to set up a first session.",
+    primary: { label: "Start a conversation", href: "/free-session" } as Cta,
   },
 };
