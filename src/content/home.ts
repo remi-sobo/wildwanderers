@@ -181,6 +181,7 @@ export const siteFooter = {
         { label: "Training Options", href: "/fitness/training-options" },
         { label: "About Gabe", href: "/fitness/about" },
         { label: "Sunday Pop-Ups", href: "/popups" },
+        { label: "For Companies", href: "/companies" },
         { label: "Book a free consult", href: "/free-session" },
       ],
     },

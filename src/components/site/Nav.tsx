@@ -13,7 +13,7 @@ function activeLabel(pathname: string): string {
   if (pathname.startsWith("/the-program")) return "Program";
   if (pathname.startsWith("/for-dads")) return "For Dads";
   if (pathname === "/about") return "About";
-  if (pathname.startsWith("/fitness") || pathname.startsWith("/free-session")) return "Fitness";
+  if (pathname.startsWith("/fitness") || pathname.startsWith("/free-session") || pathname.startsWith("/companies")) return "Fitness";
   return "";
 }
 
@@ -37,7 +37,7 @@ export default function Nav() {
 
   const light = pathname === "/";
   const solid = scrolled || light;
-  const fitness = pathname.startsWith("/fitness") || pathname.startsWith("/free-session");
+  const fitness = pathname.startsWith("/fitness") || pathname.startsWith("/free-session") || pathname.startsWith("/companies");
   const active = activeLabel(pathname);
   const cta = fitness ? siteNav.fitnessCta : siteNav.boysCta;
   const links = fitness ? [...siteNav.links, siteNav.fitnessExtra] : siteNav.links;
