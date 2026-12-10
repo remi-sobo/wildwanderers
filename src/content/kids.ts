@@ -2,8 +2,9 @@
  * Wild Wanderers Kids (/kids). Decided Dec 10 with Gabe: kids fitness,
  * pop-up style, outdoors in Palo Alto. Two groups: ages 3 to 5 on weekday
  * afternoons (30 minutes, $25 a session) and kindergarten to 2nd grade on
- * weekends. Parents join a list and the week's spot comes by email, the same
- * mechanic as the adult pop-ups.
+ * weekends. Each group keeps the same day and time every week; only the park
+ * changes, always in Palo Alto or Menlo Park (Remi, Dec 10). Parents join a
+ * list and the week's park comes by email.
  *
  * Guardrails held here:
  *  - Facts only from the Dec 10 meeting. The K to 2nd price and length are
@@ -25,7 +26,7 @@ export const kidsCopy = {
       [{ text: "Run, climb, play." }],
       [{ text: "Outside with Coach Gabe.", em: true }],
     ] as HeadlineLine[],
-    sub: "Pop-up movement sessions for little kids at parks in Palo Alto. Join the list and the week's spot comes by email.",
+    sub: "Pop-up movement sessions for little kids at parks in Palo Alto and Menlo Park. Same day and time every week. Join the list and the week's park comes by email.",
   },
   groupsTitle: "Two groups",
   groups: [
@@ -53,7 +54,8 @@ export const kidsCopy = {
   howTitle: "How the kids list works",
   howSteps: [
     "Join the list and pick your child's group.",
-    "Each week, an email arrives with the day, the time, and the park.",
+    "Each group meets on the same day and time every week. Only the park changes.",
+    "Before each session, an email tells you which park.",
     "RSVP from that email so Gabe knows who's coming.",
   ],
   parentsTitle: "For parents",
@@ -61,7 +63,7 @@ export const kidsCopy = {
     { label: "Stay close", value: "A parent or guardian stays at the park for the whole session." },
     { label: "Waiver", value: "A parent signs one at the first session." },
     { label: "Bring", value: "Water, sneakers, and clothes that can get dirty." },
-    { label: "Location", value: "Outdoors in Palo Alto. Only ever shared by email." },
+    { label: "Location", value: "A park in Palo Alto or Menlo Park. The week's park is only shared by email." },
   ],
   why: {
     eyebrow: "Why Gabe",

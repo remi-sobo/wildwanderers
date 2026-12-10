@@ -164,7 +164,7 @@ export const listCopy = {
 export const siteFooter = {
   wordmark: "Wild Wanderers",
   mission:
-    "Pop-up movement sessions for kids in Palo Alto, outdoor mentorship for boys ages 5–13 on the Baylands trail, and personal training for adults on the Peninsula.",
+    "Pop-up movement sessions for kids in Palo Alto and Menlo Park, outdoor mentorship for boys ages 5–13 on the Baylands trail, and personal training for adults on the Peninsula.",
   columns: [
     {
       title: "Kids",

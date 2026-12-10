@@ -13,7 +13,7 @@ import { FormCard } from "@/components/forms/fields";
 export const metadata: Metadata = {
   title: "Kids · Wild Wanderers",
   description:
-    "Pop-up movement sessions for kids ages 3 to 5 and K to 2nd grade at parks in Palo Alto, with Coach Gabe. Join the kids list and the week's spot comes by email.",
+    "Pop-up movement sessions for kids ages 3 to 5 and K to 2nd grade at parks in Palo Alto and Menlo Park, with Coach Gabe. Same day and time each week; the park comes by email.",
 };
 
 /**
