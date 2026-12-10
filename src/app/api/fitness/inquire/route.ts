@@ -11,7 +11,10 @@ import { insertInquiry, ipFrom, rateLimited } from "@/lib/inquiries";
 export const runtime = "nodejs";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const INTERESTS = ["one_on_one", "small_group", "wellness"] as const;
+const INTERESTS = ["one_on_one", "small_group", "wellness", "company"] as const;
+const ORG_SIZES = ["Under 20", "20 to 50", "50 to 200", "200+"] as const;
+const MAX_ORG = 120;
+const MAX_CITY = 80;
 const TIMES = ["weekday mornings", "weekday afternoons", "weekends"] as const;
 
 // Bounds match the check constraints on lead_inquiries.
@@ -32,9 +35,10 @@ type Payload = {
   message?: unknown;
   preferredTimes?: unknown;
   company?: unknown;
+  org?: unknown;
 };
 
-type Field = "name" | "contact" | "email" | "phone" | "message";
+type Field = "name" | "contact" | "email" | "phone" | "message" | "orgName" | "orgRole";
 
 export async function POST(request: Request) {
   let payload: Payload;
@@ -74,7 +78,37 @@ export async function POST(request: Request) {
   if (phone && (phone.length > MAX_PHONE || digits.length < 7 || digits.length > 15)) {
     errors.phone = "That number looks off, mind checking it?";
   }
-  if (message.length > MAX_MESSAGE) errors.message = "That is a lot. Mind trimming it a little?";
+  // A company inquiry: company and role are required, and a work email.
+  // There's no company column or enum value yet, so the row is stored as
+  // interest "other" with the details as the first lines of the message,
+  // which is how Gabe's app already shows an inquiry.
+  const forCompany = interest === "company";
+  const org = forCompany && payload.org && typeof payload.org === "object" ? (payload.org as Record<string, unknown>) : {};
+  const orgName = str(org.name);
+  const orgRole = str(org.role);
+  const orgSizeRaw = str(org.size);
+  const orgSize = (ORG_SIZES as readonly string[]).includes(orgSizeRaw) ? orgSizeRaw : "";
+  const orgCity = str(org.city).slice(0, MAX_CITY);
+  if (forCompany) {
+    if (!orgName) errors.orgName = "Add your company's name.";
+    else if (orgName.length > MAX_ORG) errors.orgName = "That name is a little long, mind shortening it?";
+    if (!orgRole) errors.orgRole = "Add your role so I know who I'm talking to.";
+    else if (orgRole.length > MAX_ORG) errors.orgRole = "That is a little long, mind shortening it?";
+    if (!email && !errors.contact) errors.contact = "A work email, so I can send details.";
+  }
+  const header = forCompany
+    ? [
+        "Company workouts inquiry",
+        `Company: ${orgName}`,
+        `Role: ${orgRole}`,
+        orgSize ? `Team size: ${orgSize}` : "",
+        orgCity ? `Office: ${orgCity}` : "",
+      ]
+        .filter(Boolean)
+        .join("\n")
+    : "";
+  const fullMessage = header ? (message ? `${header}\n\n${message}` : header) : message;
+  if (fullMessage.length > MAX_MESSAGE) errors.message = "That is a lot. Mind trimming it a little?";
 
   if (Object.keys(errors).length > 0) {
     return Response.json({ ok: false, errors }, { status: 400 });
@@ -92,8 +126,8 @@ export async function POST(request: Request) {
       name,
       email: email || null,
       phone: phone || null,
-      interest: interest as "one_on_one" | "small_group" | "wellness",
-      message: message || null,
+      interest: forCompany ? "other" : (interest as "one_on_one" | "small_group" | "wellness"),
+      message: fullMessage || null,
       preferred_times: preferredTimes.length ? preferredTimes : null,
     },
     "fitness/inquire",

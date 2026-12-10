@@ -284,7 +284,22 @@ export const freeSessionCopy = {
       { value: "one_on_one", label: "One-on-one training" },
       { value: "small_group", label: "Small-group training" },
       { value: "wellness", label: "Wellness coaching" },
+      { value: "company", label: "Workouts for my company" },
     ],
+    // Shown when "Workouts for my company" is picked. Stored as interest
+    // "other" with these details at the top of the message, so Gabe's app
+    // shows them with no schema change.
+    company: {
+      nameLabel: "Company",
+      roleLabel: "Your role",
+      rolePlaceholder: "People lead, office manager, founder...",
+      sizeLabel: "Team size",
+      sizes: ["Under 20", "20 to 50", "50 to 200", "200+"],
+      cityLabel: "Office city",
+      cityPlaceholder: "Palo Alto, San Mateo...",
+      contactHint: "Your work email, and a phone if you'd like a call.",
+      messagePlaceholder: "Your space, your office days, and what you'd like for your team.",
+    },
     messageLabel: "What's going on",
     optional: "(optional)",
     messagePlaceholder: "What you want to work toward, in a sentence or two.",
@@ -301,6 +316,9 @@ export const freeSessionCopy = {
     errors: {
       name: "Add your name so I know who I'm writing to.",
       contact: "Add an email or a phone number.",
+      companyName: "Add your company's name.",
+      companyRole: "Add your role so Gabe knows who he's talking to.",
+      companyEmail: "Add a work email so Gabe can send details.",
     },
     success: {
       eyebrow: "Sent",
@@ -367,6 +385,6 @@ export const companiesCopy = {
   cta: {
     headline: [[{ text: "Bring Gabe " }, { text: "to your team.", em: true }]] as HeadlineLine[],
     body: "Tell Gabe a little about your company and he'll follow up to set up a first session.",
-    primary: { label: "Start a conversation", href: "/free-session" } as Cta,
+    primary: { label: "Start a conversation", href: "/free-session?for=company" } as Cta,
   },
 };
