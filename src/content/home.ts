@@ -126,6 +126,7 @@ export const homeCopy = {
 // "Join" as a plain link so the boys program stays one tap away).
 export const siteNav = {
   links: [
+    { label: "Kids", href: "/kids" },
     { label: "Program", href: "/the-program" },
     { label: "For Dads", href: "/for-dads" },
     { label: "About", href: "/about" },
@@ -135,6 +136,7 @@ export const siteNav = {
   login: { label: "Log in", href: "https://app.wildwanderers.life" },
   boysCta: { label: "Join", href: "/join" } as Cta,
   fitnessCta: { label: "Book a free consult", href: "/free-session" } as Cta,
+  kidsCta: { label: "Join the kids list", href: "/kids#join" } as Cta,
   openMenu: "Open menu",
   closeMenu: "Close",
 };
@@ -162,8 +164,15 @@ export const listCopy = {
 export const siteFooter = {
   wordmark: "Wild Wanderers",
   mission:
-    "Outdoor movement and mentorship for boys ages 5–13 on the Baylands trail, and personal training for adults on the Peninsula.",
+    "Pop-up movement sessions for kids in Palo Alto and Menlo Park, outdoor mentorship for boys ages 5–13 on the Baylands trail, and personal training for adults on the Peninsula.",
   columns: [
+    {
+      title: "Kids",
+      links: [
+        { label: "Kids pop-ups", href: "/kids" },
+        { label: "Join the kids list", href: "/kids#join" },
+      ],
+    },
     {
       title: "Boys program",
       links: [

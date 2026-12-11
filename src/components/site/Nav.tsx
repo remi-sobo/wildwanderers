@@ -10,6 +10,7 @@ import { clsx } from "@/lib/clsx";
 
 /** Which nav link reads as active for a route. */
 function activeLabel(pathname: string): string {
+  if (pathname.startsWith("/kids")) return "Kids";
   if (pathname.startsWith("/the-program")) return "Program";
   if (pathname.startsWith("/for-dads")) return "For Dads";
   if (pathname === "/about") return "About";
@@ -39,7 +40,8 @@ export default function Nav() {
   const solid = scrolled || light;
   const fitness = pathname.startsWith("/fitness") || pathname.startsWith("/free-session") || pathname.startsWith("/companies");
   const active = activeLabel(pathname);
-  const cta = fitness ? siteNav.fitnessCta : siteNav.boysCta;
+  const kids = pathname.startsWith("/kids");
+  const cta = kids ? siteNav.kidsCta : fitness ? siteNav.fitnessCta : siteNav.boysCta;
   const links = fitness ? [...siteNav.links, siteNav.fitnessExtra] : siteNav.links;
 
   useEffect(() => {

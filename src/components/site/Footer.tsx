@@ -26,7 +26,7 @@ export default function Footer() {
           </div>
           <JoinListForm id="footer-list-email" tone="dark" />
         </div>
-        <div className="grid gap-x-14 gap-y-12 border-b border-mist/15 pb-[52px] sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-x-14 gap-y-12 border-b border-mist/15 pb-[52px] sm:grid-cols-2 lg:grid-cols-5">
           {/* The stacked word mark appears only here, in bone on forest-deep,
               so the footer reads like a signature. */}
           <div className="min-w-0">
