@@ -11,7 +11,7 @@ import Reveal from "@/components/motion/Reveal";
 export const metadata: Metadata = {
   title: "Why Wild Wanderers",
   description:
-    "Why Wild Wanderers gives boys regular time each week to move, get outside, and build relationships, what happens when the weather changes, and why the Baylands.",
+    "Why Wild Wanderers gives boys regular time each week to move, get outside, and make friends, what happens when the weather changes, and why the Baylands.",
 };
 
 const h2 = "font-display text-[clamp(30px,4vw,46px)] font-[350] leading-[1.06] tracking-[-0.018em] text-forest-deep [&_em]:text-bark";

@@ -23,14 +23,14 @@ export const homeCopy = {
   hero: {
     eyebrow: "Wild Wanderers",
     headline: [
-      [{ text: "Movement and" }],
-      [{ text: "connection, " }, { text: "outside.", em: true }],
+      [{ text: "Outdoor coaching" }],
+      [{ text: "for " }, { text: "kids and adults.", em: true }],
     ] as HeadlineLine[],
-    body: "Gabe coaches two things on the Peninsula: an outdoor program for boys 5 to 13, and fitness for the adults in their lives. Same trail, same idea: people grow when they move together outside.",
+    body: "Gabe coaches two things on the Peninsula: an outdoor program for boys 5 to 13, and fitness for adults.",
     // Nov 25: the hero's primary action is joining the list. The two program
     // paths sit directly under it as secondary links.
     promise:
-      "Coach Gabe on moving, eating, and living well, straight to your inbox, plus first word on pop-ups.",
+      "Get Coach Gabe's emails about exercise, food, and healthy habits. You'll also hear about pop-ups first.",
     paths: [
       { label: "Explore the boys program", href: "/the-program" },
       { label: "Explore fitness", href: "/fitness" },
@@ -75,7 +75,7 @@ export const homeCopy = {
   whyExists: {
     eyebrow: "Why it exists",
     headline: [[{ text: "Kids need more time moving " }, { text: "and outside.", em: true }]] as HeadlineLine[],
-    body: "School, screens, and busy schedules mean a lot of kids spend much of the day sitting indoors. Wild Wanderers gives boys regular time each week to move, explore the outdoors, and build relationships in a small group.",
+    body: "School, screens, and busy schedules mean a lot of kids spend much of the day sitting indoors. Wild Wanderers gives boys regular time each week to move, explore the outdoors, and make friends in a small group.",
     cta: { label: "Why Wild Wanderers", href: "/why-wild-wanderers" } as Cta,
   },
   session: {
@@ -84,12 +84,12 @@ export const homeCopy = {
     steps: [
       { title: "Arrive", body: "Check in, have a snack, and get moving while the group arrives." },
       { title: "Move", body: "A movement game, workout, or physical challenge." },
-      { title: "Explore", body: "Nature, outdoor skills, and hands-on learning along the trail." },
+      { title: "Explore", body: "Learn about nature and practice outdoor skills along the trail." },
       { title: "Reflect", body: "Come back together, talk about the day, and meet parents at pickup." },
     ],
     fieldGuide: {
       title: "The Field Guide",
-      body: "Boys use animals they see around the Baylands as simple reminders for skills like calm, awareness, adaptability, and courage.",
+      body: "Boys learn from the animals they see around the Baylands. Each one is a reminder to practice something, like staying calm, paying attention, adjusting to change, or being brave.",
       cta: { label: "See how the program works", href: "/the-program" } as Cta,
     },
   },
@@ -106,7 +106,7 @@ export const homeCopy = {
   meetGabe: {
     eyebrow: "Founder",
     headline: [[{ text: "Meet " }, { text: "Gabe.", em: true }]] as HeadlineLine[],
-    body: "Gabe started Wild Wanderers with his own family on the Baylands. Now he is building the first small cohort for local boys.",
+    body: "Gabe started Wild Wanderers with his own family on the Baylands. Now he's putting together the first small group for local boys.",
     cta: { label: "Read his story", href: "/about" } as Cta,
     photo: "/photos/gabe-family-swing.jpg",
     photoAlt:
@@ -114,9 +114,9 @@ export const homeCopy = {
   },
   cta: {
     headline: [
-      [{ text: "Interested in the first " }, { text: "Wild Wanderers cohort?", em: true }],
+      [{ text: "Interested in the first " }, { text: "Wild Wanderers group?", em: true }],
     ] as HeadlineLine[],
-    body: "Tell us about your son and we'll follow up with availability and next steps.",
+    body: "Tell us about your son and we'll follow up about open spots and next steps.",
     primary: { label: "Join", href: "/join" } as Cta,
   },
 };
@@ -153,18 +153,18 @@ export const listCopy = {
     "You're joining the Wild Wanderers email list with pop-up updates on. Location emails go only to people who asked for them.",
   success: {
     eyebrow: "You're on the list",
-    body: "Gabe's next email will land in your inbox.",
+    body: "You'll get Gabe's next email.",
   },
   footer: {
     title: "Join the list",
-    body: "Coach Gabe on moving, eating, and living well, plus first word on pop-ups.",
+    body: "Get Coach Gabe's emails about exercise, food, and healthy habits. You'll also hear about pop-ups first.",
   },
 };
 
 export const siteFooter = {
   wordmark: "Wild Wanderers",
   mission:
-    "Pop-up movement sessions for kids in Palo Alto and Menlo Park, outdoor mentorship for boys ages 5–13 on the Baylands trail, and personal training for adults on the Peninsula.",
+    "Pop-up exercise sessions for kids in Palo Alto and Menlo Park, an outdoor program for boys ages 5–13 on the Baylands trail, and personal training for adults on the Peninsula.",
   columns: [
     {
       title: "Kids",

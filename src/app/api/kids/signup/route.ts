@@ -85,7 +85,7 @@ export async function POST(request: Request) {
 
   if (rateLimited(clientIp(request))) {
     return Response.json(
-      { ok: false, error: "One moment, that is a few too many tries. Try again shortly." },
+      { ok: false, error: "Too many tries. Wait a minute and try again." },
       { status: 429 },
     );
   }

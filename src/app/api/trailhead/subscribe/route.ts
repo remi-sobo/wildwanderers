@@ -53,12 +53,12 @@ export async function POST(request: Request) {
 
   const email = (payload.email ?? "").trim();
   if (!email || !EMAIL_RE.test(email)) {
-    return Response.json({ ok: false, error: "That email looks off, mind checking it?" }, { status: 400 });
+    return Response.json({ ok: false, error: "Please check your email address." }, { status: 400 });
   }
 
   if (rateLimited(clientIp(request))) {
     return Response.json(
-      { ok: false, error: "One moment, that is a few too many tries. Try again shortly." },
+      { ok: false, error: "Too many tries. Wait a minute and try again." },
       { status: 429 },
     );
   }

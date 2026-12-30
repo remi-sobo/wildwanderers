@@ -14,7 +14,7 @@ import InMotionReel from "@/components/fitness/InMotionReel";
 import VideoEmbed from "@/components/ui/VideoEmbed";
 
 export const metadata: Metadata = {
-  title: "Fitness · Wild Wanderers",
+  title: "Fitness | Wild Wanderers",
   description:
     "Personal training and wellness coaching for busy adults on the Peninsula: one-on-one, small-group, and six-month coaching with Gabe. Start with a free consult.",
 };

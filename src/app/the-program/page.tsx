@@ -10,7 +10,7 @@ import Reveal from "@/components/motion/Reveal";
 import ProgramHero from "@/components/program/ProgramHero";
 
 export const metadata: Metadata = {
-  title: "The Boys Program · Wild Wanderers",
+  title: "The Boys Program | Wild Wanderers",
   description:
     "An after-school outdoor program for boys ages 5 to 13 on the Baylands trail, with screened adult leaders and no more than six boys per adult.",
 };

@@ -4,7 +4,7 @@ import Button from "@/components/ui/Button";
 import Ridgeline from "@/components/ui/Ridgeline";
 
 export const metadata: Metadata = {
-  title: "Design System · Wild Wanderers",
+  title: "Design System | Wild Wanderers",
 };
 
 // Color tokens with explicit utility classes (Tailwind needs literal class
@@ -42,7 +42,7 @@ export default function Styleguide() {
           before the scroll-solid state. */}
       <header className="bg-forest-deep px-[60px] pb-20 pt-40">
         <Eyebrow rule className="text-cream">
-          Wild Wanderers · Ring 0
+          Wild Wanderers | Ring 0
         </Eyebrow>
         <h1 className="mt-6 font-display text-[72px] font-normal leading-[0.98] tracking-[-0.02em] text-bone">
           The design <em className="text-cream">system.</em>
@@ -116,7 +116,7 @@ export default function Styleguide() {
         <div className="mt-10 grid gap-8 lg:grid-cols-2">
           <div className="rounded-2xl border border-bark/15 bg-bone p-10">
             <div className="mb-6 font-sans text-[12px] uppercase tracking-[0.12em] text-bark/70">
-              Primary · on light
+              Primary | on light
             </div>
             <Button variant="primary" href="#">
               Start the conversation
@@ -124,7 +124,7 @@ export default function Styleguide() {
           </div>
           <div className="rounded-2xl bg-forest-deep p-10 text-bone">
             <div className="mb-6 font-sans text-[12px] uppercase tracking-[0.12em] text-cream/70">
-              Primary + ghost · on dark
+              Primary + ghost | on dark
             </div>
             <div className="flex items-center gap-7">
               <Button variant="primary" href="#">

@@ -10,7 +10,7 @@ import ClosingCta from "@/components/site/ClosingCta";
 import Reveal from "@/components/motion/Reveal";
 
 export const metadata: Metadata = {
-  title: "For Dads · Wild Wanderers",
+  title: "For Dads | Wild Wanderers",
   description:
     "Dads who want to get involved can apply to serve as volunteer mentors. How screening and training work for every adult on the trail.",
 };

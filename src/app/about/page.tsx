@@ -11,7 +11,7 @@ import ClosingCta from "@/components/site/ClosingCta";
 import Reveal from "@/components/motion/Reveal";
 
 export const metadata: Metadata = {
-  title: "About · Wild Wanderers",
+  title: "About | Wild Wanderers",
   description:
     "Why Gabe Brewer started Wild Wanderers on the Baylands, what the program believes, and what is being built before launch.",
 };

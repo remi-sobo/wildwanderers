@@ -7,9 +7,9 @@ import Reveal from "@/components/motion/Reveal";
 import JoinForm from "./JoinForm";
 
 export const metadata: Metadata = {
-  title: "Join · Wild Wanderers",
+  title: "Join | Wild Wanderers",
   description:
-    "Tell us a little about your family. We'll follow up with availability, the current schedule, and next steps for the boys program on the Baylands trail.",
+    "Tell us a little about your family. We'll follow up about open spots, the current schedule, and next steps for the boys program on the Baylands trail.",
 };
 
 /**
