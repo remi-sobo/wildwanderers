@@ -9,7 +9,7 @@ import Reveal from "@/components/motion/Reveal";
 import FreeSessionForm from "@/components/fitness/FreeSessionForm";
 
 export const metadata: Metadata = {
-  title: "Book a free consult · Wild Wanderers Fitness",
+  title: "Book a free consult | Wild Wanderers Fitness",
   description:
     "Tell Gabe what you're looking for. He'll follow up to talk through your goals and the best way to start. The consult is free.",
 };

@@ -10,9 +10,9 @@ import PopupRecap from "@/components/fitness/PopupRecap";
 import { FormCard } from "@/components/forms/fields";
 
 export const metadata: Metadata = {
-  title: "Sunday Pop-Ups · Wild Wanderers Fitness",
+  title: "Sunday Pop-Ups | Wild Wanderers Fitness",
   description:
-    "Group workouts with Gabe on Sundays, about monthly. All levels welcome. $25 a session. Join the pop-up list and the spot comes by email before each one.",
+    "Group workouts with Gabe on Sundays, about once a month. All levels welcome. $25 a session. Join the pop-up list and we'll email you the location before each one.",
 };
 
 /**

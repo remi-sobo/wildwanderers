@@ -18,9 +18,9 @@ import type { Cta, HeadlineLine } from "@/content/home";
 // The two closing bands the boys pages share.
 const cohortCta = {
   headline: [
-    [{ text: "Interested in the first " }, { text: "Wild Wanderers cohort?", em: true }],
+    [{ text: "Interested in the first " }, { text: "Wild Wanderers group?", em: true }],
   ] as HeadlineLine[],
-  body: "Tell us about your son and we'll follow up with availability and next steps.",
+  body: "Tell us about your son and we'll follow up about open spots and next steps.",
   primary: { label: "Join", href: "/join" } as Cta,
 };
 
@@ -38,8 +38,8 @@ export const programCopy = {
       [{ text: "Boys were born" }],
       [{ text: "to " }, { text: "move.", em: true }],
     ] as HeadlineLine[],
-    sub: "After school, small groups of boys ages 5–13 move through the Baylands with screened adult leaders. They exercise, explore, learn outdoor skills, spend time independently, and finish the day together.",
-    primary: { label: "Join the first cohort", href: "/join" } as Cta,
+    sub: "After school, small groups of boys ages 5–13 walk the Baylands trail with screened adult leaders. They exercise, explore, learn outdoor skills, have some quiet time, and end the day together.",
+    primary: { label: "Join the first group", href: "/join" } as Cta,
     photoAlt: "A father and son on a ridge at golden hour, looking out over rolling hills",
   },
   facts: [
@@ -60,8 +60,8 @@ export const programCopy = {
       { time: "4:00", title: "Arrive", body: "Check in, have a snack, and get moving while the group arrives." },
       { time: "4:20", title: "Check in", body: "Review the plan and boundaries for the day and take a few minutes to settle in." },
       { time: "4:30", title: "Move", body: "A movement game, workout, or physical challenge." },
-      { time: "5:00", title: "Explore", body: "Explore the trail through nature, outdoor skills, and hands-on learning." },
-      { time: "5:25", title: "Independent time", body: "Quiet time within a defined area, an individual responsibility, or a stewardship activity." },
+      { time: "5:00", title: "Explore", body: "Learn about nature and practice outdoor skills along the trail." },
+      { time: "5:25", title: "Independent time", body: "Quiet time in a set area, a job of his own, or helping take care of the trail." },
       { time: "5:40", title: "Reflect", body: "Come back together, talk about the day, pack up, and meet parents at pickup." },
     ],
   },
@@ -69,9 +69,9 @@ export const programCopy = {
     eyebrow: "Ages 5–13",
     headline: [[{ text: "How the program changes " }, { text: "by age.", em: true }]] as HeadlineLine[],
     stages: [
-      { label: "Ages 5–7", name: "Notice", body: "The youngest boys focus on getting comfortable outside, paying attention, playing, exploring, and learning the basic rhythm of the group." },
+      { label: "Ages 5–7", name: "Notice", body: "The youngest boys focus on getting comfortable outside, paying attention, playing, exploring, and learning how the group works." },
       { label: "Ages 8–10", name: "Practice", body: "Boys take on more physical challenges, practice the program's core skills, and begin taking more responsibility." },
-      { label: "Ages 11–13", name: "Belong", body: "Older boys take on more responsibility, help younger boys, and learn what it means to contribute to the group." },
+      { label: "Ages 11–13", name: "Belong", body: "Older boys take on more responsibility, help younger boys, and learn to do their part." },
     ],
   },
   launch: {
@@ -79,7 +79,7 @@ export const programCopy = {
     headline: [[{ text: "How we're " }, { text: "starting.", em: true }]] as HeadlineLine[],
     items: [
       { title: "Pilot", body: "A small test session with a few families before enrollment opens." },
-      { title: "First cohort", body: "The first full after-school group begins after the pilot and required operational work are complete." },
+      { title: "First group", body: "The first full after-school group starts after the pilot, once everything we need to run it is in place." },
       { title: "Homeschool mornings", body: "A future option, not part of the initial launch." },
     ],
     pricing: {
@@ -108,7 +108,7 @@ export const programCopy = {
     eyebrow: "Why boys",
     headline: [[{ text: "Why we're starting " }, { text: "with boys.", em: true }]] as HeadlineLine[],
     paragraphs: [
-      "Wild Wanderers is starting with boys because that is where Gabe's experience as a father, coach, and mentor is deepest. Boys often benefit from places where they can move, explore, take healthy risks, build relationships, and talk about what they're experiencing without having to sit still first.",
+      "Wild Wanderers is starting with boys because that's where Gabe has the most experience, as a father, coach, and mentor. Boys often benefit from places where they can move, explore, take healthy risks, build relationships, and talk about what they're experiencing without having to sit still first.",
       "The long-term hope is that more kids have access to programs like this. Any future girls program would be built with women leaders and designed around girls' own experiences.",
     ],
   },
@@ -128,8 +128,8 @@ export const dadsCopy = {
     headline: [[{ text: "What dads " }, { text: "can do.", em: true }]] as HeadlineLine[],
     items: [
       { title: "Join as a mentor", body: "Go through the same screening and training process as every adult leader." },
-      { title: "Participate with the group", body: "Do the activities, learn the skills, and be present with the boys." },
-      { title: "Meet other dads", body: "Serving with Wild Wanderers also creates a chance to know other fathers in the community." },
+      { title: "Participate with the group", body: "Do the activities, learn the skills, and spend time with the boys." },
+      { title: "Meet other dads", body: "It's also a way to get to know other dads in the community." },
     ],
     photo: "/photos/dad-piggyback-trail.jpg",
     photoAlt:
@@ -189,7 +189,7 @@ export const aboutCopy = {
   beforeLaunch: {
     eyebrow: "Before launch",
     headline: [[{ text: "What we're building " }, { text: "before launch.", em: true }]] as HeadlineLine[],
-    body: "Before the first full cohort begins, Wild Wanderers is putting the curriculum, adult training, safety procedures, insurance, permits, and parent systems in place. We want families to know the program is being built carefully.",
+    body: "Before the first full group starts, we're putting the curriculum, adult training, safety procedures, insurance, permits, and systems for parents in place. We want families to know we're taking the time to do this carefully.",
   },
   cta: cohortCta,
 };
@@ -199,12 +199,12 @@ export const whyCopy = {
   hero: {
     eyebrow: "About the program",
     headline: [[{ text: "Why " }, { text: "Wild Wanderers", em: true }]] as HeadlineLine[],
-    sub: "Kids spend a lot of time sitting, inside, and on screens. Wild Wanderers gives boys regular time each week to move, get outside, explore, and build relationships.",
+    sub: "Kids spend a lot of time sitting, inside, and on screens. Wild Wanderers gives boys regular time each week to move, get outside, explore, and make friends.",
   },
   pillars: [
     { name: "Movement", body: "Boys need regular physical activity. We run, climb, carry, balance, play, and build strength outside." },
-    { name: "Nature", body: "The Baylands gives boys a real place to explore, pay attention, and learn from what is around them." },
-    { name: "Connection", body: "Small groups make it possible for boys to know one another and for adults to actually know the boys." },
+    { name: "Nature", body: "The Baylands gives boys a place to explore, pay attention, and learn from what's around them." },
+    { name: "Connection", body: "In a small group, the boys get to know each other and the adults get to know the boys." },
   ],
   weather: {
     eyebrow: "Weather",
@@ -214,7 +214,7 @@ export const whyCopy = {
   location: {
     eyebrow: "Location",
     headline: [[{ text: "Why " }, { text: "the Baylands.", em: true }]] as HeadlineLine[],
-    body: "Gabe grew up around the Baylands and knows the trail well. It is where Wild Wanderers is beginning. If the first program works well, the model may eventually expand to other outdoor locations.",
+    body: "Gabe grew up around the Baylands and knows the trail well. That's why we're starting there. If the first program works well, we may add other outdoor locations later.",
   },
   cta: questionsCta,
 };
@@ -224,7 +224,7 @@ export const joinCopy = {
   hero: {
     eyebrow: "Join",
     headline: [[{ text: "Interested in " }, { text: "Wild Wanderers?", em: true }]] as HeadlineLine[],
-    sub: "Tell us a little about your family. We'll follow up with availability, the current schedule, and next steps.",
+    sub: "Tell us a little about your family. We'll follow up about open spots, the current schedule, and next steps.",
   },
   form: {
     nameLabel: "Your name",

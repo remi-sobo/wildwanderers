@@ -41,11 +41,11 @@ export async function submitJoin(values: JoinValues): Promise<JoinResult> {
   const errors: JoinResult["errors"] = {};
   if (!name || name.length > MAX_NAME) errors.name = joinCopy.form.errors.name;
   if (!email || email.length > MAX_EMAIL || !EMAIL_RE.test(email)) errors.email = joinCopy.form.errors.email;
-  if (about.length > MAX_MESSAGE) errors.about = "That is a lot. Mind trimming it a little?";
+  if (about.length > MAX_MESSAGE) errors.about = "That's too long. Please shorten it.";
   if (Object.keys(errors).length > 0) return { ok: false, errors };
 
   if (rateLimited(ipFrom(await headers()))) {
-    return { ok: false, error: "One moment, that is a few too many tries. Try again shortly." };
+    return { ok: false, error: "Too many tries. Wait a minute and try again." };
   }
 
   const result = await insertInquiry(

@@ -8,9 +8,9 @@ import Footer from "@/components/site/Footer";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://wildwanderers.life"),
-  title: "Wild Wanderers · outdoor movement and mentorship for boys",
+  title: "Wild Wanderers | Outdoor coaching for kids and adults",
   description:
-    "Boys were born to move. Wild Wanderers is a weekly outdoor movement and mentorship program for boys and their dads and mentors, starting on the Baylands.",
+    "An outdoor program for boys 5 to 13 starting on the Baylands, pop-up sessions for kids, and fitness training for adults, with Coach Gabe on the Peninsula.",
 };
 
 export default function RootLayout({

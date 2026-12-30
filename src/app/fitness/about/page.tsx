@@ -12,7 +12,7 @@ import Reveal from "@/components/motion/Reveal";
 import FitnessTabs from "@/components/fitness/FitnessTabs";
 
 export const metadata: Metadata = {
-  title: "About Gabe · Wild Wanderers Fitness",
+  title: "About Gabe | Wild Wanderers Fitness",
   description:
     "Gabe Brewer, certified fitness trainer and coach on the Peninsula: what he coaches, how he works, and the six-month wellness coaching process.",
 };

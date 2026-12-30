@@ -68,15 +68,15 @@ export async function POST(request: Request) {
     : [];
 
   const errors: Partial<Record<Field, string>> = {};
-  if (!name) errors.name = "Please tell me your name.";
-  else if (name.length > MAX_NAME) errors.name = "That name is a little long, mind shortening it?";
-  if (!email && !phone) errors.contact = "An email or a phone number, so I can write back.";
+  if (!name) errors.name = "Please add your name.";
+  else if (name.length > MAX_NAME) errors.name = "That name is too long. Please shorten it.";
+  if (!email && !phone) errors.contact = "Add an email or a phone number.";
   if (email && (email.length > MAX_EMAIL || !EMAIL_RE.test(email))) {
-    errors.email = "That email looks off, mind checking it?";
+    errors.email = "Please check your email address.";
   }
   const digits = phone.replace(/\D/g, "");
   if (phone && (phone.length > MAX_PHONE || digits.length < 7 || digits.length > 15)) {
-    errors.phone = "That number looks off, mind checking it?";
+    errors.phone = "Please check your phone number.";
   }
   // A company inquiry: company and role are required, and a work email.
   // There's no company column or enum value yet, so the row is stored as
@@ -91,10 +91,10 @@ export async function POST(request: Request) {
   const orgCity = str(org.city).slice(0, MAX_CITY);
   if (forCompany) {
     if (!orgName) errors.orgName = "Add your company's name.";
-    else if (orgName.length > MAX_ORG) errors.orgName = "That name is a little long, mind shortening it?";
-    if (!orgRole) errors.orgRole = "Add your role so I know who I'm talking to.";
-    else if (orgRole.length > MAX_ORG) errors.orgRole = "That is a little long, mind shortening it?";
-    if (!email && !errors.contact) errors.contact = "A work email, so I can send details.";
+    else if (orgName.length > MAX_ORG) errors.orgName = "That name is too long. Please shorten it.";
+    if (!orgRole) errors.orgRole = "Add your role so Gabe knows who he's talking to.";
+    else if (orgRole.length > MAX_ORG) errors.orgRole = "That's too long. Please shorten it.";
+    if (!email && !errors.contact) errors.contact = "Add a work email.";
   }
   const header = forCompany
     ? [
@@ -108,7 +108,7 @@ export async function POST(request: Request) {
         .join("\n")
     : "";
   const fullMessage = header ? (message ? `${header}\n\n${message}` : header) : message;
-  if (fullMessage.length > MAX_MESSAGE) errors.message = "That is a lot. Mind trimming it a little?";
+  if (fullMessage.length > MAX_MESSAGE) errors.message = "That's too long. Please shorten it.";
 
   if (Object.keys(errors).length > 0) {
     return Response.json({ ok: false, errors }, { status: 400 });
@@ -116,7 +116,7 @@ export async function POST(request: Request) {
 
   if (rateLimited(ipFrom(request.headers))) {
     return Response.json(
-      { ok: false, error: "One moment, that is a few too many tries. Try again shortly." },
+      { ok: false, error: "Too many tries. Wait a minute and try again." },
       { status: 429 },
     );
   }

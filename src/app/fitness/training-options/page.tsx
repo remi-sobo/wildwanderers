@@ -11,7 +11,7 @@ import Reveal from "@/components/motion/Reveal";
 import FitnessTabs from "@/components/fitness/FitnessTabs";
 
 export const metadata: Metadata = {
-  title: "Training Options · Wild Wanderers Fitness",
+  title: "Training Options | Wild Wanderers Fitness",
   description:
     "Three ways to train with Gabe on the Peninsula: one-on-one, small-group, and six-month wellness coaching. Every option starts with a free consult.",
 };

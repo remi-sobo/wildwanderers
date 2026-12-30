@@ -26,7 +26,7 @@ export const kidsCopy = {
       [{ text: "Run, climb, play." }],
       [{ text: "Outside with Coach Gabe.", em: true }],
     ] as HeadlineLine[],
-    sub: "Pop-up movement sessions for little kids at parks in Palo Alto and Menlo Park. Same day and time every week. Join the list and the week's park comes by email.",
+    sub: "Pop-up exercise sessions for little kids at parks in Palo Alto and Menlo Park. Same day and time every week. Join the list and we'll email you the week's park.",
   },
   groupsTitle: "Two groups",
   groups: [
@@ -48,7 +48,7 @@ export const kidsCopy = {
         { label: "Length", value: "Shared in the email before the first one" },
         { label: "Price", value: "Shared in the email before the first one" },
       ],
-      body: "Quick feet, ladders, tag games, and team challenges. The fun stays first, and they get faster and stronger along the way.",
+      body: "Quick feet, ladders, tag games, and team challenges. It's fun first, and they get faster and stronger too.",
     },
   ],
   howTitle: "How the kids list works",
@@ -67,8 +67,8 @@ export const kidsCopy = {
   ],
   why: {
     eyebrow: "Why Gabe",
-    headline: [[{ text: "Kids are " }, { text: "his sweet spot.", em: true }]] as HeadlineLine[],
-    body: "Gabe is a certified trainer with 20 years of coaching. He grew up on the Baylands and has spent years working with kids at schools and camps. He keeps it simple: move, play, and get outside together. The kids have fun, and they get stronger without noticing.",
+    headline: [[{ text: "He's worked with kids " }, { text: "for years.", em: true }]] as HeadlineLine[],
+    body: "Gabe is a certified trainer with 20 years of coaching. He grew up on the Baylands and has spent years working with kids at schools and camps. He keeps it simple: kids move, play, and spend time outside together. They have fun and get stronger.",
   },
   form: {
     headline: "Join the kids list.",
@@ -98,7 +98,7 @@ export const kidsCopy = {
   },
   cta: {
     headline: [[{ text: "See you " }, { text: "at the park.", em: true }]] as HeadlineLine[],
-    body: "Join the kids list and the first date comes by email.",
+    body: "Join the kids list and we'll email you the first date.",
     primary: { label: "Join the kids list", href: "/kids#join" },
   },
 };

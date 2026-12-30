@@ -11,9 +11,9 @@ import FitnessTabs from "@/components/fitness/FitnessTabs";
 import PopupRecap from "@/components/fitness/PopupRecap";
 
 export const metadata: Metadata = {
-  title: "For companies · Wild Wanderers Fitness",
+  title: "For companies | Wild Wanderers Fitness",
   description:
-    "Gabe brings a one-hour group workout to your team once a week. Bodyweight on your grounds, or he brings the equipment. All levels welcome.",
+    "Gabe brings a one-hour group workout to your team once a week. It can be bodyweight exercises on your grounds, or he'll bring equipment. All levels welcome.",
 };
 
 /**

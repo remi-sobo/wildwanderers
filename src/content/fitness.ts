@@ -63,7 +63,7 @@ export const fitnessCopy = {
   grizzly: {
     eyebrow: "Start with The Grizzly",
     headline: [[{ text: "A free 30-minute workout. " }, { text: "Outside.", em: true }]] as HeadlineLine[],
-    body: "Thirty minutes, no equipment, out in the open air. 3 rounds, 3 moves each, 45 seconds on and 15 off. The timer and what's up next are on screen, so just press play and follow Gabe.",
+    body: "Thirty minutes, outside, no equipment. You'll do 3 rounds of 3 moves, 45 seconds on and 15 off. The timer and what's up next are on screen, so just press play and follow Gabe.",
     video: {
       id: "AzbbhH12JNc",
       title: "The Grizzly, a 30-minute outdoor workout with Coach Gabe",
@@ -73,8 +73,8 @@ export const fitnessCopy = {
     link: { label: "Train with Gabe in person at a Sunday pop-up", href: "/popups" } as Cta,
   },
   inMotion: {
-    eyebrow: "In Motion",
-    headline: [[{ text: "This is what the work " }, { text: "looks like.", em: true }]] as HeadlineLine[],
+    eyebrow: "Clips",
+    headline: [[{ text: "What training " }, { text: "looks like.", em: true }]] as HeadlineLine[],
     pause: "Pause clips",
     play: "Play clips",
     clips: [
@@ -105,10 +105,10 @@ export const fitnessCopy = {
   saturday: {
     eyebrow: "Sunday pop-ups",
     headline: [
-      [{ text: "A real workout. Outside." }],
-      [{ text: "Somewhere good.", em: true }],
+      [{ text: "Group workouts outside" }],
+      [{ text: "on Sundays.", em: true }],
     ] as HeadlineLine[],
-    body: "Group workouts on Sundays, about monthly. All levels. $25 a session.",
+    body: "We meet about once a month. All levels. $25 a session.",
     cta: { label: "Join the pop-up list", href: "/popups" } as Cta,
   },
   gabe: {
@@ -133,17 +133,17 @@ export const trainingOptionsCopy = {
   items: [
     { name: "One-on-one training", bestFor: "People who want a plan built around their own body, goals, and schedule.", get: "Private sessions with Gabe on the Peninsula, indoors or outdoors. Strength, movement, and form coaching at your pace." },
     { name: "Small-group training", bestFor: "Friends, family, or coworkers who want to train together, or anyone who likes working out with others.", get: "Semi-private sessions with a few people. The same coaching at a lower cost per person." },
-    { name: "Wellness coaching", bestFor: "Anyone who wants help with training, eating habits, and consistency over a longer stretch.", get: "Six months of coaching: a personal training plan, eating guidance, habit goals, and regular check-ins." },
+    { name: "Wellness coaching", bestFor: "Anyone who wants help with training, eating habits, and consistency over a longer time.", get: "Six months of coaching: a personal training plan, eating guidance, habit goals, and regular check-ins." },
   ],
   packagesLine:
-    "Packages are available. Ask about them during your consult. Your plan, habits, and check-ins live in the Wild Wanderers app.",
+    "Packages are available. Ask about them during your consult. Your plan, habits, and check-ins are in the Wild Wanderers app.",
   cta: { label: "Book a free consult", href: "/free-session" } as Cta,
   faq: {
     eyebrow: "Questions",
     headline: [[{ text: "Common " }, { text: "questions.", em: true }]] as HeadlineLine[],
     items: [
       { q: "Do I need to be fit already?", a: "No. Gabe starts where you are and builds from there." },
-      { q: "Where do we train?", a: "In person on the Peninsula, and outdoors when it makes sense. Between sessions, your plan lives in the Wild Wanderers app." },
+      { q: "Where do we train?", a: "In person on the Peninsula, and outdoors when it makes sense. Between sessions, your plan is in the Wild Wanderers app." },
       { q: "Is this only for adults?", a: "Mainly, yes. Gabe also works with families and teens, so reach out if that's what you're looking for." },
       { q: "Is the eating guidance a diet or a meal plan?", a: "No. It's guidance toward healthier habits around food, not a medical or dietary prescription. For anything medical, talk to your doctor." },
       { q: "How long is the commitment?", a: "Wellness coaching runs six months. One-on-one and small-group training can be booked by the session or as a package." },
@@ -185,7 +185,7 @@ export const fitnessAboutCopy = {
       { time: "Week one", title: "Assessment", body: "You and Gabe go over your history, schedule, goals, and what has and hasn't worked before." },
       { time: "After the assessment", title: "Your plan", body: "You get a training plan, eating guidance, and two or three habits to work on." },
       { time: "Every couple of weeks", title: "Check-ins", body: "You meet to review progress and adjust the plan as your schedule and goals change." },
-      { time: "Month six", title: "Wrap-up", body: "You review the six months together and set you up to keep going on your own." },
+      { time: "Month six", title: "Wrap-up", body: "You look back at the six months together and make a plan to keep going on your own." },
     ],
   },
   cta: consultCta,
@@ -198,28 +198,28 @@ export const saturdayCopy = {
   hero: {
     eyebrow: "Sunday pop-ups",
     headline: [
-      [{ text: "A real workout. Outside." }],
-      [{ text: "Somewhere good.", em: true }],
+      [{ text: "Group workouts outside" }],
+      [{ text: "on Sundays.", em: true }],
     ] as HeadlineLine[],
-    sub: "Group workouts with Gabe on Sundays, about monthly. All levels welcome. $25 a session.",
+    sub: "Work out with Gabe and a group about once a month. All levels welcome. $25 a session.",
   },
   datesTitle: "Dates",
   details: [
     { label: "Time", value: "8:00–9:30am" },
-    { label: "Level", value: "All levels. Every exercise can be scaled." },
+    { label: "Level", value: "All levels. Every exercise can be made easier or harder." },
     { label: "Price", value: "$25 per session. Bring two friends and yours is free." },
-    { label: "Dates", value: "Sunday, Dec 6 and Sunday, Dec 20. After that, about monthly. Dates come by email." },
-    { label: "Location", value: "Outdoors on the Peninsula. Only ever shared by email." },
+    { label: "Dates", value: "Sunday, Dec 6 and Sunday, Dec 20. After that, about once a month. We'll email you the dates." },
+    { label: "Location", value: "Outdoors on the Peninsula. We only share the location by email." },
     { label: "Ages", value: "10 and up, with a parent." },
     { label: "Waiver", value: "Signed at check-in." },
   ],
   howTitle: "How the pop-up list works",
   howSteps: [
     "Join the list with your name and email.",
-    "Before each pop-up, an email arrives with the date, time, and the spot.",
+    "Before each pop-up, you'll get an email with the date, time, and location.",
     "RSVP from that email so Gabe knows you're coming. The email includes a calendar invite.",
   ],
-  locationNote: "The location is only ever shared by email.",
+  locationNote: "We only share the location by email.",
   // Recap of the last pop-up on YouTube (unlisted). Adults only on camera; family stays off it.
   recap: {
     eyebrow: "Last pop-up",
@@ -236,7 +236,7 @@ export const saturdayCopy = {
     line: "Bring two friends and your session is free.",
   },
   form: {
-    headline: "Become a Wild Wanderer. Join the pop-up list.",
+    headline: "Join the pop-up list.",
     nameLabel: "Your name",
     emailLabel: "Email",
     phoneLabel: "Phone (optional)",
@@ -314,7 +314,7 @@ export const freeSessionCopy = {
     sending: "Sending...",
     note: "We'll only use this to contact you about training.",
     errors: {
-      name: "Add your name so I know who I'm writing to.",
+      name: "Please add your name.",
       contact: "Add an email or a phone number.",
       companyName: "Add your company's name.",
       companyRole: "Add your role so Gabe knows who he's talking to.",
@@ -340,14 +340,14 @@ export const companiesCopy = {
       [{ text: "An hour outside with your team," }],
       [{ text: "once a week.", em: true }],
     ] as HeadlineLine[],
-    sub: "Gabe brings a one-hour group workout to your team every week. Bodyweight on your grounds, or he brings the equipment. All levels welcome.",
+    sub: "Gabe brings a one-hour group workout to your team every week. It can be bodyweight exercises on your grounds, or he'll bring equipment. All levels welcome.",
   },
   detailsTitle: "What it looks like",
   details: [
     { label: "Length", value: "One hour, once a week, on a day your team is in the office." },
     { label: "Where", value: "Outside on your grounds or at a park nearby. A large room works too." },
     { label: "Format", value: "Bodyweight, or Gabe brings the equipment for strength work." },
-    { label: "Level", value: "All levels. Every exercise can be scaled, so nobody gets left behind." },
+    { label: "Level", value: "All levels. Every exercise can be made easier or harder, so everyone can take part." },
     { label: "Group", value: "Up to about 20 people a session." },
     { label: "Waiver", value: "Each person signs one before their first session." },
   ],
@@ -364,8 +364,8 @@ export const companiesCopy = {
   ],
   why: {
     eyebrow: "Why Gabe",
-    headline: [[{ text: "A coach your team " }, { text: "will look forward to.", em: true }]] as HeadlineLine[],
-    body: "Gabe is a certified trainer with 20 years of coaching. He grew up on the Baylands and does his best work outside. He already runs Sunday pop-up workouts on the Peninsula for people of every fitness level, and he coaches the same way at work: patient, clear, and steady week to week.",
+    headline: [[{ text: "20 years " }, { text: "of coaching.", em: true }]] as HeadlineLine[],
+    body: "Gabe is a certified trainer who grew up on the Baylands. He already runs Sunday pop-up workouts on the Peninsula for people of every fitness level, and he coaches teams the same way. He's patient and clear.",
   },
   stepsTitle: "How it starts",
   steps: [
