@@ -32,12 +32,10 @@ export const fitnessTabItems = [
   { label: "For Companies", href: "/companies" },
 ] as const;
 
-// The two announced pop-up Sundays, display only. After these, add no more
-// hardcoded dates: pop-ups run about monthly and the dates travel by email,
-// so the site never goes stale.
+// The next pop-up Sunday, display only. When it changes, also update the
+// Dates line and the recap line in saturdayCopy below.
 export const popupDates: { month: string; day: string; note?: string }[] = [
-  { month: "Dec", day: "6" },
-  { month: "Dec", day: "20", note: "Christmas edition" },
+  { month: "Jan", day: "17" },
 ];
 
 // The closing band every fitness page shares.
@@ -208,7 +206,7 @@ export const saturdayCopy = {
     { label: "Time", value: "8:00–9:30am" },
     { label: "Level", value: "All levels. Every exercise can be made easier or harder." },
     { label: "Price", value: "$25 per session. Bring two friends and yours is free." },
-    { label: "Dates", value: "Sunday, Dec 6 and Sunday, Dec 20. After that, about once a month. We'll email you the dates." },
+    { label: "Dates", value: "The next one is Sunday, January 17. After that, about once a month. We'll email you the dates." },
     { label: "Location", value: "Outdoors on the Peninsula. We only share the location by email." },
     { label: "Ages", value: "10 and up, with a parent." },
     { label: "Waiver", value: "Signed at check-in." },
@@ -224,7 +222,7 @@ export const saturdayCopy = {
   recap: {
     eyebrow: "Last pop-up",
     headline: "Sunday, Dec 6",
-    sub: "Here's a look at our Dec 6 pop-up. The next one is Sunday, Dec 20.",
+    sub: "Here's a look at our Dec 6 pop-up. The next one is Sunday, January 17.",
     youtubeId: "0TI-Ih06RjM",
     title: "Sunday Pop-Up Recap, December 6",
     poster: "/video/posters/popup-dec6.jpg",
